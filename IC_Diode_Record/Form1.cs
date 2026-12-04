@@ -1039,6 +1039,16 @@ namespace IC_Diode_Record
                         // 根据方向切到下一个格子
                         AdvanceToNextCell(totalRows, totalCols);
 
+                        // 跳过禁用单元格，直到找到可写的格子
+                        int skipAttempts = 0;
+                        while (skipAttempts < totalRows * totalCols)
+                        {
+                            var nextCell = dataGridView1.Rows[currentRow].Cells[currentCol];
+                            if (!nextCell.ReadOnly)
+                                break;
+                            AdvanceToNextCell(totalRows, totalCols);
+                            skipAttempts++;
+                        }
 
                         // 设置 CurrentCell 可视化
                         dataGridView1.CurrentCell = dataGridView1.Rows[currentRow].Cells[currentCol];
